@@ -1,0 +1,34 @@
+# Environment (secrets)
+.env.local
+.env.*.local
+
+# Auth state
+.auth/
+
+# Test outputs
+test-results/
+reports/
+allure-results/
+allure-report/
+
+# System
+node_modules/
+dist/
+.DS_Store
+
+# ELK data
+docker/elk/elasticsearch/data/
+
+# IDE
+.vscode/
+.idea/
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+.claude/    

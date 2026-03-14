@@ -1,0 +1,45 @@
+{
+  "index_patterns": ["playwright-results-*"],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "5s",
+      "index.lifecycle.name": "playwright-results-policy"
+    },
+    "mappings": {
+      "dynamic": false,
+      "properties": {
+        "@timestamp":       { "type": "date" },
+        "run_id":           { "type": "keyword" },
+        "run_started_at":   { "type": "date" },
+        "run_finished_at":  { "type": "date" },
+
+        "test_title": {
+          "type": "text",
+          "fields": { "keyword": { "type": "keyword", "ignore_above": 512 } }
+        },
+        "test_file":  { "type": "keyword" },
+        "suite":      { "type": "keyword" },
+
+        "status":       { "type": "keyword" },
+        "duration_ms":  { "type": "long" },
+        "browser":      { "type": "keyword" },
+        "environment":  { "type": "keyword" },
+        "tags":         { "type": "keyword" },
+
+        "error_message": { "type": "text" },
+        "error_stack":   { "type": "text", "index": false },
+
+        "retry":      { "type": "integer" },
+        "attempt":    { "type": "integer" },
+
+        "git_branch": { "type": "keyword" },
+        "git_commit": { "type": "keyword" },
+        "ci":         { "type": "boolean" },
+        "workers":    { "type": "integer" }
+      }
+    }
+  }
+}
